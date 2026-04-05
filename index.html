@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Measuring Amounts - Interactive Science Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        }
+
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            transition: transform 0.2s;
+        }
+
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .success-bg { background-color: #dcfce7; border-color: #22c55e; }
+        .error-bg { background-color: #fee2e2; border-color: #ef4444; }
+
+        .scale-badge {
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e40af;
+            font-size: 0.7rem;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        input[type=range] {
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .matching-item {
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+            position: relative;
+        }
+        .matching-item:hover {
+            background-color: #f1f5f9;
+        }
+        .selected {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+        }
+        .matched {
+            border-color: #22c55e;
+            background-color: #dcfce7;
+            cursor: default;
+            pointer-events: none;
+        }
+        .match-label {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #166534;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 9999px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="pb-20">
+
+    <!-- Header -->
+    <header class="hero-gradient text-white py-12 px-6 text-center mb-10">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">Measuring Amounts</h1>
+        <p class="text-xl opacity-90 max-w-2xl mx-auto italic">Learn standard units, accurate measurements, and unit conversions.</p>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 space-y-12">
+
+        <!-- Objectives & Key Words -->
+        <div class="grid md:grid-cols-2 gap-6">
+            <section class="card p-6 border-l-4 border-blue-500">
+                <h2 class="text-2xl font-bold mb-4 flex items-center">
+                    <svg class="w-6 h-6 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Learning Objectives
+                </h2>
+                <ul class="space-y-2 text-slate-600">
+                    <li class="flex items-start"><span class="mr-2">•</span>State standard units of measurement.</li>
+                    <li class="flex items-start"><span class="mr-2">•</span>Describe how to measure different quantities accurately.</li>
+                    <li class="flex items-start"><span class="mr-2">•</span>Perform SI unit conversions.</li>
+                </ul>
+            </section>
+            <section class="card p-6 border-l-4 border-amber-500">
+                <h2 class="text-2xl font-bold mb-4 flex items-center">
+                    <svg class="w-6 h-6 mr-2 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
+                    Key Words
+                </h2>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-slate-100 rounded-full text-sm font-medium">Length</span>
+                    <span class="px-3 py-1 bg-slate-100 rounded-full text-sm font-medium">Mass</span>
+                    <span class="px-3 py-1 bg-slate-100 rounded-full text-sm font-medium">Force</span>
+                    <span class="px-3 py-1 bg-slate-100 rounded-full text-sm font-medium">Volume</span>
+                    <span class="px-3 py-1 bg-slate-100 rounded-full text-sm font-medium">Kilo</span>
+                    <span class="px-3 py-1 bg-slate-100 rounded-full text-sm font-medium">Milli</span>
+                    <span class="px-3 py-1 bg-slate-100 rounded-full text-sm font-medium">Micro</span>
+                </div>
+            </section>
+        </div>
+
+        <!-- Starter Section -->
+        <section class="card p-8">
+            <h2 class="text-2xl font-bold mb-6 text-indigo-700">Starter: The Scientific Plan</h2>
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-4">
+                    <div class="bg-indigo-50 p-4 rounded-lg">
+                        <p class="font-semibold text-indigo-900 mb-2">What is a plan?</p>
+                        <textarea class="w-full p-2 border rounded border-indigo-200 focus:ring-2 focus:ring-indigo-400 outline-none" rows="2" placeholder="Type your thoughts..."></textarea>
+                    </div>
+                    <div class="bg-indigo-50 p-4 rounded-lg">
+                        <p class="font-semibold text-indigo-900 mb-2">Things to consider when planning?</p>
+                        <textarea class="w-full p-2 border rounded border-indigo-200 focus:ring-2 focus:ring-indigo-400 outline-none" rows="3" placeholder="Variables, equipment, safety..."></textarea>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <svg viewBox="0 0 200 200" class="w-48 h-48 opacity-20">
+                        <path d="M40 40 L160 40 L160 160 L40 160 Z" fill="none" stroke="currentColor" stroke-width="2" />
+                        <line x1="40" y1="70" x2="160" y2="70" stroke="currentColor" stroke-width="2" />
+                        <line x1="40" y1="100" x2="160" y2="100" stroke="currentColor" stroke-width="2" />
+                        <line x1="40" y1="130" x2="160" y2="130" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Standard Units Table -->
+        <section class="card p-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                <h2 class="text-2xl font-bold">Standard (S.I.) Units</h2>
+                <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded">International System of Units</span>
+            </div>
+            <p class="text-slate-600 mb-6">SI units allow for direct comparison of quantities regardless of the country. Historically, countries used different units like <i>stones</i> or <i>pounds</i>.</p>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50">
+                            <th class="p-4 border-b">Quantity</th>
+                            <th class="p-4 border-b">Unit</th>
+                            <th class="p-4 border-b text-center">Symbol</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr><td class="p-4 font-medium">Length</td><td class="p-4">Metres</td><td class="p-4 text-center font-mono">m</td></tr>
+                        <tr class="bg-slate-50/50"><td class="p-4 font-medium">Mass</td><td class="p-4">Kilogram</td><td class="p-4 text-center font-mono">kg</td></tr>
+                        <tr><td class="p-4 font-medium">Time</td><td class="p-4">Second</td><td class="p-4 text-center font-mono">s</td></tr>
+                        <tr class="bg-slate-50/50"><td class="p-4 font-medium">Force</td><td class="p-4">Newton</td><td class="p-4 text-center font-mono">N</td></tr>
+                        <tr><td class="p-4 font-medium">Temperature</td><td class="p-4">Degrees Celsius</td><td class="p-4 text-center font-mono">°C</td></tr>
+                        <tr class="bg-slate-50/50"><td class="p-4 font-medium">Speed</td><td class="p-4">Metres per second</td><td class="p-4 text-center font-mono">m/s</td></tr>
+                        <tr><td class="p-4 font-medium">Volume</td><td class="p-4">Cubic metres</td><td class="p-4 text-center font-mono">m³</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Conversions & Prefixes -->
+        <section class="card p-8 bg-slate-900 text-white">
+            <h2 class="text-2xl font-bold mb-8">Standard Prefixes & Conversions</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-blue-400">Common Prefixes</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3 bg-slate-800 rounded">
+                            <span>Kilo (k)</span>
+                            <span class="text-blue-300">× 1000</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-slate-800 rounded">
+                            <span>Centi (c)</span>
+                            <span class="text-blue-300">÷ 100</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-slate-800 rounded">
+                            <span>Milli (m)</span>
+                            <span class="text-blue-300">÷ 1000</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-slate-800 rounded">
+                            <span>Micro (μ)</span>
+                            <span class="text-blue-300">÷ 1,000,000</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-blue-400">Interactive Task</h3>
+                    <div class="space-y-4">
+                        <div class="bg-slate-800 p-4 rounded-lg">
+                            <label class="block text-sm mb-2">Convert: 25,000g to kg</label>
+                            <div class="flex gap-2">
+                                <input id="task1" type="number" class="w-full bg-slate-700 p-2 rounded text-white outline-none border border-slate-600 focus:border-blue-500" placeholder="?">
+                                <button onclick="checkTask('task1', 25)" class="bg-blue-600 px-4 rounded hover:bg-blue-500 transition">Check</button>
+                            </div>
+                        </div>
+                        <div class="bg-slate-800 p-4 rounded-lg">
+                            <label class="block text-sm mb-2">Convert: 5 mins to s</label>
+                            <div class="flex gap-2">
+                                <input id="task2" type="number" class="w-full bg-slate-700 p-2 rounded text-white outline-none border border-slate-600 focus:border-blue-500" placeholder="?">
+                                <button onclick="checkTask('task2', 300)" class="bg-blue-600 px-4 rounded hover:bg-blue-500 transition">Check</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mastering Scales Section with Interactive Simulations -->
+        <section class="card p-8">
+            <h2 class="text-2xl font-bold mb-8 text-center">Mastering Scales: Interactive Simulations</h2>
+            <p class="text-center text-slate-500 mb-10 max-w-2xl mx-auto">Use the sliders to adjust the apparatus. Practice reading the value on the scale, then check the "Current Reading" to verify your accuracy.</p>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Newton Meter Simulation -->
+                <div class="flex flex-col items-center bg-slate-50 p-6 rounded-xl border border-slate-200">
+                    <h3 class="font-bold mb-2 text-blue-700">Newton Meter Simulation</h3>
+                    <div class="scale-badge">
+                        <p class="font-bold">SCALE SPECIFICATION</p>
+                        <p>Range: 0 - 10 N | Major: 1.0 N | Minor: 0.1 N</p>
+                    </div>
+                    <div class="flex items-center gap-6 w-full">
+                        <svg width="100" height="250" viewBox="0 0 100 250" class="bg-white rounded-lg shadow-inner">
+                            <rect x="25" y="10" width="50" height="230" fill="#fff" stroke="#333" stroke-width="2"/>
+                            <g id="newton-graduations-group"></g>
+                            <polygon id="newton-pointer" points="25,20 12,15 12,25" fill="#ef4444" />
+                            <line id="newton-line" x1="25" y1="20" x2="40" y2="20" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="2,1" />
+                        </svg>
+                        <div class="flex-1 space-y-4">
+                            <div class="bg-white p-3 rounded-lg shadow-sm border text-center">
+                                <p class="text-xs text-slate-400 uppercase font-bold">Current Reading</p>
+                                <p id="newton-val-display" class="text-2xl font-mono font-bold text-blue-600">0.0 N</p>
+                            </div>
+                            <label class="text-xs font-bold text-slate-500">ADJUST FORCE:</label>
+                            <input type="range" id="newton-slider" min="0" max="10" step="0.1" value="0" 
+                                   oninput="updateNewton(this.value)" class="accent-blue-600">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 30cm Ruler Simulation -->
+                <div class="flex flex-col items-center bg-slate-50 p-6 rounded-xl border border-slate-200">
+                    <h3 class="font-bold mb-2 text-blue-700">Ruler Simulation</h3>
+                    <div class="scale-badge">
+                        <p class="font-bold">SCALE SPECIFICATION</p>
+                        <p>Range: 20 - 25 cm | Major: 1.0 cm | Minor: 0.1 cm</p>
+                    </div>
+                    <div class="w-full space-y-6">
+                        <svg width="100%" height="100" viewBox="0 0 300 100" class="bg-white rounded-lg shadow-inner">
+                            <rect x="0" y="30" width="300" height="40" fill="#fffef0" stroke="#333" />
+                            <g id="ruler-graduations-group" transform="translate(25, 0)"></g>
+                            <g id="ruler-pointer-group" transform="translate(25, 0)">
+                                <path id="ruler-pointer" d="M 0 10 L 0 30 M -4 24 L 0 30 L 4 24" fill="none" stroke="red" stroke-width="2" />
+                            </g>
+                        </svg>
+                        <div class="flex items-center gap-4">
+                            <div class="bg-white p-3 rounded-lg shadow-sm border text-center flex-1">
+                                <p class="text-xs text-slate-400 uppercase font-bold">Current Reading</p>
+                                <p id="ruler-val-display" class="text-2xl font-mono font-bold text-blue-600">20.0 cm</p>
+                            </div>
+                            <div class="flex-1 space-y-2">
+                                <label class="text-xs font-bold text-slate-500 uppercase">Slide Pointer:</label>
+                                <input type="range" id="ruler-slider" min="20" max="25" step="0.1" value="20" 
+                                       oninput="updateRuler(this.value)" class="accent-blue-600">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Measuring Cylinder Simulation -->
+                <div class="flex flex-col items-center bg-slate-50 p-6 rounded-xl border border-slate-200">
+                    <h3 class="font-bold mb-2 text-blue-700">Cylinder Simulation</h3>
+                    <div class="scale-badge">
+                        <p class="font-bold">SCALE SPECIFICATION</p>
+                        <p>Range: 10 - 60 ml | Major: 10 ml | Minor: 1 ml</p>
+                    </div>
+                    <div class="flex items-center gap-6 w-full">
+                        <svg width="100" height="250" viewBox="0 0 100 250" class="bg-white rounded-lg shadow-inner">
+                            <path id="cylinder-liquid" d="M 30 220 L 70 220 L 70 220 L 30 220 Z" fill="#bae6fd" />
+                            <path id="cylinder-meniscus" d="M 30 220 Q 50 225 70 220" fill="none" stroke="#0ea5e9" stroke-width="2" />
+                            <path d="M 30 20 L 30 220 Q 30 230 40 230 L 60 230 Q 70 230 70 220 L 70 20" fill="none" stroke="#333" stroke-width="2"/>
+                            <g id="cylinder-graduations-group" transform="translate(70, 0)"></g>
+                        </svg>
+                        <div class="flex-1 space-y-4">
+                            <div class="bg-white p-3 rounded-lg shadow-sm border text-center">
+                                <p class="text-xs text-slate-400 uppercase font-bold">Volume Level</p>
+                                <p id="cylinder-val-display" class="text-2xl font-mono font-bold text-blue-600">0 ml</p>
+                            </div>
+                            <label class="text-xs font-bold text-slate-500 uppercase">Add Liquid:</label>
+                            <input type="range" id="cylinder-slider" min="0" max="60" step="1" value="0" 
+                                   oninput="updateCylinder(this.value)" class="accent-blue-600">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Milli Ammeter Simulation -->
+                <div class="flex flex-col items-center bg-slate-50 p-6 rounded-xl border border-slate-200">
+                    <h3 class="font-bold mb-2 text-blue-700">Ammeter Simulation</h3>
+                    <div class="scale-badge">
+                        <p class="font-bold">SCALE SPECIFICATION</p>
+                        <p>Range: 0 - 15 mA | Major: 5 mA | Minor: 1 mA</p>
+                    </div>
+                    <div class="w-full space-y-6">
+                        <svg width="100%" height="150" viewBox="0 0 200 150" class="bg-white rounded-lg shadow-inner">
+                            <path d="M 20 130 A 90 90 0 0 1 180 130" fill="none" stroke="#333" stroke-width="2" />
+                            <g id="ammeter-graduations-group"></g>
+                            <line id="ammeter-needle" x1="100" y2="130" x2="20" y2="130" stroke="red" stroke-width="2" />
+                            <circle cx="100" cy="130" r="4" fill="#333" />
+                            <text x="75" y="145" font-size="10" font-weight="bold" fill="#94a3b8">milliamperes (mA)</text>
+                        </svg>
+                        <div class="flex items-center gap-4">
+                            <div class="bg-white p-3 rounded-lg shadow-sm border text-center flex-1">
+                                <p class="text-xs text-slate-400 uppercase font-bold">Current Flow</p>
+                                <p id="ammeter-val-display" class="text-2xl font-mono font-bold text-blue-600">0 mA</p>
+                            </div>
+                            <div class="flex-1 space-y-2">
+                                <label class="text-xs font-bold text-slate-500 uppercase">Adjust Amperage:</label>
+                                <input type="range" id="ammeter-slider" min="0" max="15" step="0.5" value="0" 
+                                       oninput="updateAmmeter(this.value)" class="accent-blue-600">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Volume Calculation Regular/Irregular -->
+        <section class="card p-8">
+            <h2 class="text-2xl font-bold mb-8">Measuring Volume</h2>
+            
+            <div class="grid md:grid-cols-2 gap-10">
+                <!-- Regular Objects -->
+                <div class="space-y-6">
+                    <div class="bg-emerald-50 p-6 rounded-xl border border-emerald-100">
+                        <h3 class="text-lg font-bold text-emerald-800 mb-3 flex items-center">
+                            <span class="w-8 h-8 rounded-full bg-emerald-200 text-emerald-800 flex items-center justify-center mr-2 text-sm">1</span>
+                            Regular Objects
+                        </h3>
+                        <p class="text-sm text-emerald-700 mb-4">Calculate volume using dimensions and a formula.</p>
+                        <div class="flex justify-center mb-4">
+                            <svg viewBox="0 0 100 60" class="w-40 h-24 text-emerald-600">
+                                <path d="M10 20 L40 10 L80 15 L50 25 Z" fill="none" stroke="currentColor" />
+                                <path d="M10 20 L10 40 L50 45 L50 25 Z" fill="none" stroke="currentColor" />
+                                <path d="M50 45 L80 35 L80 15" fill="none" stroke="currentColor" />
+                                <text x="25" y="45" font-size="6">Length</text>
+                                <text x="60" y="45" font-size="6">Width</text>
+                                <text x="2" y="32" font-size="6" transform="rotate(-90 2,32)">Height</text>
+                            </svg>
+                        </div>
+                        <div class="bg-white p-3 rounded font-mono text-center text-emerald-600 border border-emerald-200">
+                            Volume = L × W × H
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Irregular Objects -->
+                <div class="space-y-6">
+                    <div class="bg-indigo-50 p-6 rounded-xl border border-indigo-100">
+                        <h3 class="text-lg font-bold text-indigo-800 mb-3 flex items-center">
+                            <span class="w-8 h-8 rounded-full bg-indigo-200 text-indigo-800 flex items-center justify-center mr-2 text-sm">2</span>
+                            Irregular Objects
+                        </h3>
+                        
+                        <!-- Vector Diagrams from Slides -->
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <!-- Diagram A: Cylinder Method -->
+                            <div class="text-center bg-white p-2 rounded shadow-sm">
+                                <p class="text-[10px] font-bold text-indigo-400 mb-2 uppercase">A: Cylinder Method</p>
+                                <svg viewBox="0 0 100 80" class="h-28 mx-auto">
+                                    <rect x="15" y="10" width="15" height="50" fill="none" stroke="#4f46e5" stroke-width="1" />
+                                    <rect x="15" y="35" width="15" height="25" fill="#bae6fd" />
+                                    <text x="17" y="68" font-size="6" fill="#4f46e5" font-weight="bold">V1</text>
+                                    <rect x="50" y="10" width="15" height="50" fill="none" stroke="#4f46e5" stroke-width="1" />
+                                    <rect x="50" y="25" width="15" height="35" fill="#bae6fd" />
+                                    <path d="M 53 45 Q 57 40 61 45 Q 63 50 57 53 Q 51 50 53 45 Z" fill="#64748b" />
+                                    <text x="52" y="68" font-size="6" fill="#4f46e5" font-weight="bold">V2</text>
+                                    <path d="M 35 35 L 45 35" fill="none" stroke="#94a3b8" stroke-width="1" marker-end="url(#arrowhead)" />
+                                    <defs>
+                                        <marker id="arrowhead" markerWidth="4" markerHeight="4" refX="4" refY="2" orient="auto">
+                                            <polygon points="0 0, 4 2, 0 4" fill="#94a3b8" />
+                                        </marker>
+                                    </defs>
+                                </svg>
+                            </div>
+                            <!-- Diagram B: Eureka Can Method -->
+                            <div class="text-center bg-white p-2 rounded shadow-sm">
+                                <p class="text-[10px] font-bold text-indigo-400 mb-2 uppercase">B: Eureka Can</p>
+                                <svg viewBox="0 0 100 80" class="h-28 mx-auto">
+                                    <path d="M 20 15 L 20 65 Q 20 68 23 68 L 50 68 Q 53 68 53 65 L 53 35 L 70 50 L 72 48 L 55 33 L 55 15 Z" fill="none" stroke="#4f46e5" stroke-width="1" />
+                                    <path d="M 20 35 L 53 35 L 70 50 L 71 50 L 54 34 L 54 68 L 21 68 Z" fill="#bae6fd" />
+                                    <path d="M 32 45 Q 36 40 40 45 Q 42 50 36 53 Q 30 50 32 45 Z" fill="#64748b" />
+                                    <line x1="36" y1="40" x2="36" y2="5" stroke="#334155" stroke-width="0.5" />
+                                    <rect x="70" y="50" width="12" height="18" fill="none" stroke="#4f46e5" stroke-width="0.8" />
+                                    <rect x="70" y="58" width="12" height="10" fill="#bae6fd" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <p class="text-sm text-indigo-700 mb-4 font-semibold">Choose your method based on object size:</p>
+                        
+                        <div class="space-y-3">
+                            <div class="bg-white p-3 rounded text-sm text-indigo-800 shadow-sm border-l-4 border-indigo-400">
+                                <b>Method A:</b> Measure water in a cylinder, submerge object, calculate change: <span class="font-mono text-indigo-600">V = V2 - V1</span>.
+                            </div>
+                            <div class="bg-white p-3 rounded text-sm text-indigo-800 shadow-sm border-l-4 border-indigo-400">
+                                <b>Method B:</b> Use a displacement can. Displaced water volume equals the object's volume.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plenary: Matching Task -->
+        <section class="card p-8 bg-blue-50 border-2 border-blue-200">
+            <h2 class="text-2xl font-bold mb-6 text-blue-800 flex items-center">
+                <svg class="w-8 h-8 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                Plenary: Concept Match
+            </h2>
+            <p class="text-blue-700 mb-6 font-medium">Match each quantity or prefix on the left with its correct unit or value on the right. Once matched, they will stay linked!</p>
+            
+            <div class="grid grid-cols-2 gap-8">
+                <div id="matching-left" class="space-y-3">
+                    <!-- Concepts inserted via JS -->
+                </div>
+                <div id="matching-right" class="space-y-3">
+                    <!-- Targets inserted via JS -->
+                </div>
+            </div>
+            <div id="plenary-message" class="mt-8 text-center font-bold text-lg h-8"></div>
+            <div class="flex gap-4 justify-center mt-4">
+                <button onclick="resetPlenary()" class="bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700 transition font-bold shadow-md">Restart Task</button>
+                <button onclick="showAnswerKey()" class="bg-indigo-600 text-white px-6 py-2 rounded-full hover:bg-indigo-700 transition font-bold shadow-md">Show Answer Key</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="mt-20 py-8 bg-slate-100 text-center text-slate-500 text-sm">
+        <p>Interactive Lesson based on "Measuring Amounts" Presentation</p>
+        <p>&copy; 2024 Education Resource</p>
+    </footer>
+
+    <script>
+        let selectedLeft = null;
+        let matchedCount = 0;
+
+        const concepts = [
+            { id: 1, left: "Mass", right: "Kilogram", label: "A" },
+            { id: 2, left: "Force", right: "Newton", label: "B" },
+            { id: 3, left: "Kilo", right: "1000", label: "C" },
+            { id: 4, left: "Milli", right: "1/1000", label: "D" },
+            { id: 5, left: "Irregular Volume", right: "Displacement Method", label: "E" }
+        ];
+
+        window.onload = function() {
+            initApparatus();
+            initPlenary();
+        };
+
+        function initPlenary() {
+            const leftContainer = document.getElementById('matching-left');
+            const rightContainer = document.getElementById('matching-right');
+            leftContainer.innerHTML = '';
+            rightContainer.innerHTML = '';
+            matchedCount = 0;
+            document.getElementById('plenary-message').innerText = '';
+
+            // Shuffle both sides
+            const shuffledLeft = [...concepts].sort(() => Math.random() - 0.5);
+            const shuffledRight = [...concepts].sort(() => Math.random() - 0.5);
+
+            shuffledLeft.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'matching-item p-4 bg-white rounded-lg shadow-sm font-bold text-blue-800 text-center border-2 border-transparent';
+                div.innerText = item.left;
+                div.dataset.id = item.id;
+                div.onclick = () => selectLeft(div);
+                leftContainer.appendChild(div);
+            });
+
+            shuffledRight.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'matching-item p-4 bg-white rounded-lg shadow-sm font-bold text-blue-800 text-center border-2 border-transparent';
+                div.innerText = item.right;
+                div.dataset.id = item.id;
+                div.onclick = () => selectRight(div);
+                rightContainer.appendChild(div);
+            });
+        }
+
+        function selectLeft(el) {
+            if (el.classList.contains('matched')) return;
+            document.querySelectorAll('#matching-left .matching-item').forEach(i => i.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedLeft = el;
+        }
+
+        function selectRight(el) {
+            if (el.classList.contains('matched') || !selectedLeft) return;
+            
+            const concept = concepts.find(c => c.id == el.dataset.id);
+
+            if (selectedLeft.dataset.id === el.dataset.id) {
+                // Correct match
+                selectedLeft.classList.remove('selected');
+                selectedLeft.classList.add('matched');
+                el.classList.add('matched');
+                
+                // Add visual pair label
+                const badgeL = document.createElement('span');
+                badgeL.className = 'match-label';
+                badgeL.innerText = `Pair ${concept.label}`;
+                selectedLeft.appendChild(badgeL);
+
+                const badgeR = document.createElement('span');
+                badgeR.className = 'match-label';
+                badgeR.innerText = `Pair ${concept.label}`;
+                el.appendChild(badgeR);
+
+                selectedLeft = null;
+                matchedCount++;
+                
+                if (matchedCount === concepts.length) {
+                    const msg = document.getElementById('plenary-message');
+                    msg.innerText = "Excellent! You've matched all concepts correctly.";
+                    msg.className = "mt-8 text-center font-bold text-lg text-green-600 h-8";
+                }
+            } else {
+                // Incorrect match
+                el.classList.add('error-bg');
+                setTimeout(() => el.classList.remove('error-bg'), 500);
+            }
+        }
+
+        function showAnswerKey() {
+            // Restart to clear current matches
+            initPlenary();
+            const leftItems = document.querySelectorAll('#matching-left .matching-item');
+            const rightItems = document.querySelectorAll('#matching-right .matching-item');
+
+            concepts.forEach(concept => {
+                const l = Array.from(leftItems).find(i => i.dataset.id == concept.id);
+                const r = Array.from(rightItems).find(i => i.dataset.id == concept.id);
+
+                l.classList.add('matched');
+                r.classList.add('matched');
+
+                const badgeL = document.createElement('span');
+                badgeL.className = 'match-label';
+                badgeL.innerText = `Pair ${concept.label}`;
+                l.appendChild(badgeL);
+
+                const badgeR = document.createElement('span');
+                badgeR.className = 'match-label';
+                badgeR.innerText = `Pair ${concept.label}`;
+                r.appendChild(badgeR);
+            });
+            matchedCount = concepts.length;
+            document.getElementById('plenary-message').innerText = "Correct answer key displayed.";
+            document.getElementById('plenary-message').className = "mt-8 text-center font-bold text-lg text-indigo-600 h-8";
+        }
+
+        function resetPlenary() {
+            initPlenary();
+        }
+
+        function initApparatus() {
+            const ng = document.getElementById('newton-graduations-group');
+            for(let i=0; i<=10; i++) {
+                let y = 20 + (i * 21);
+                ng.innerHTML += `<line x1="25" y1="${y}" x2="45" y2="${y}" stroke="#333" stroke-width="1.5" />`;
+                ng.innerHTML += `<text x="50" y="${y+4}" font-size="10" font-weight="bold">${10-i}</text>`;
+                if(i < 10) {
+                    for(let j=1; j<10; j++) {
+                        let subY = y + (j * 2.1);
+                        let length = (j === 5) ? 12 : 8;
+                        ng.innerHTML += `<line x1="25" y1="${subY}" x2="${25+length}" y2="${subY}" stroke="#666" stroke-width="0.5" />`;
+                    }
+                }
+            }
+
+            const rg = document.getElementById('ruler-graduations-group');
+            for(let i=0; i<=5; i++) {
+                let x = i * 50;
+                rg.innerHTML += `<line x1="${x}" y1="30" x2="${x}" y2="60" stroke="#333" stroke-width="1.5" />`;
+                rg.innerHTML += `<text x="${x-6}" y="85" font-size="10" font-weight="bold">${20+i}</text>`;
+                for(let j=1; j<10; j++) {
+                    let subX = x + (j * 5);
+                    let h = (j===5) ? 15 : 10;
+                    rg.innerHTML += `<line x1="${subX}" y1="30" x2="${subX}" y2="${30+h}" stroke="#666" stroke-width="0.7" />`;
+                }
+            }
+
+            const cg = document.getElementById('cylinder-graduations-group');
+            for(let i=0; i<=6; i++) {
+                let y = 220 - (i * 33.3);
+                cg.innerHTML += `<line x1="0" y1="${y}" x2="-15" y2="${y}" stroke="#333" stroke-width="1.5" />`;
+                cg.innerHTML += `<text x="5" y="${y+4}" font-size="10" font-weight="bold">${i*10}</text>`;
+                if(i < 6) {
+                    for(let j=1; j<10; j++) {
+                        let subY = y - (j * 3.33);
+                        let len = (j === 5) ? 10 : 6;
+                        cg.innerHTML += `<line x1="0" y1="${subY}" x2="-${len}" y2="${subY}" stroke="#666" stroke-width="0.6" />`;
+                    }
+                }
+            }
+
+            const ag = document.getElementById('ammeter-graduations-group');
+            for(let i=0; i<=15; i++) {
+                let angle = 180 - (i * (180/15));
+                let rad = angle * Math.PI / 180;
+                let x1 = 100 + 80 * Math.cos(rad);
+                let y1 = 130 - 80 * Math.sin(rad);
+                let length = (i % 5 === 0) ? 15 : 8;
+                let x2 = 100 + (80 - length) * Math.cos(rad);
+                let y2 = 130 - (80 - length) * Math.sin(rad);
+                ag.innerHTML += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#333" stroke-width="${i % 5 === 0 ? 1.5 : 0.8}" />`;
+                if(i % 5 === 0) {
+                    let tx = 100 + 100 * Math.cos(rad);
+                    let ty = 130 - 100 * Math.sin(rad);
+                    ag.innerHTML += `<text x="${tx-5}" y="${ty}" font-size="10" font-weight="bold">${i}</text>`;
+                }
+            }
+
+            updateNewton(0);
+            updateRuler(20);
+            updateCylinder(0);
+            updateAmmeter(0);
+        }
+
+        function updateNewton(val) {
+            val = parseFloat(val);
+            document.getElementById('newton-val-display').innerText = val.toFixed(1) + " N";
+            const y = 230 - (val * 21);
+            document.getElementById('newton-pointer').setAttribute('transform', `translate(0, ${y - 20})`);
+            document.getElementById('newton-line').setAttribute('y1', y);
+            document.getElementById('newton-line').setAttribute('y2', y);
+        }
+
+        function updateRuler(val) {
+            val = parseFloat(val);
+            document.getElementById('ruler-val-display').innerText = val.toFixed(1) + " cm";
+            const x = (val - 20) * 50;
+            document.getElementById('ruler-pointer-group').setAttribute('transform', `translate(${25 + x}, 0)`);
+        }
+
+        function updateCylinder(val) {
+            val = parseInt(val);
+            document.getElementById('cylinder-val-display').innerText = val + " ml";
+            const h = (val / 10) * 33.3;
+            const y = 220 - h;
+            document.getElementById('cylinder-liquid').setAttribute('d', `M 30 220 L 70 220 L 70 ${y} L 30 ${y} Z`);
+            document.getElementById('cylinder-meniscus').setAttribute('d', `M 30 ${y} Q 50 ${y+5} 70 ${y}`);
+        }
+
+        function updateAmmeter(val) {
+            val = parseFloat(val);
+            document.getElementById('ammeter-val-display').innerText = val.toFixed(1) + " mA";
+            let angle = 180 - (val * (180/15));
+            let rad = angle * Math.PI / 180;
+            let px = 100 + 75 * Math.cos(rad);
+            let py = 130 - 75 * Math.sin(rad);
+            const needle = document.getElementById('ammeter-needle');
+            needle.setAttribute('x2', px);
+            needle.setAttribute('y2', py);
+        }
+
+        function checkTask(id, correctVal) {
+            const el = document.getElementById(id);
+            const userVal = parseFloat(el.value);
+            const parent = el.closest('div');
+            if (userVal === correctVal) {
+                parent.classList.add('success-bg');
+                parent.classList.remove('error-bg');
+            } else {
+                parent.classList.add('error-bg');
+                parent.classList.remove('success-bg');
+            }
+        }
+    </script>
+</body>
+</html>
